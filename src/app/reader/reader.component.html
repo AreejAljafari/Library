@@ -1,0 +1,82 @@
+<div class="reader-container" dir="rtl">
+  <header class="top-bar">
+    <button class="exit" (click)="closeReader.emit()">×</button>
+    <div class="indicator">
+      صفحة {{ currentPageIndex + 1 }} / {{ totalPages }}
+    </div>
+  </header>
+
+  <div class="view">
+    <button class="nav" (click)="prevPage()" [disabled]="currentPageIndex === 0">
+      ❯
+    </button>
+
+    <div class="book-box">
+      <div class="spine"></div>
+
+      <!-- الصفحة اليسار -->
+      <div class="side-page">
+
+        <!-- صفحة فارغة -->
+        <div *ngIf="leftPageIndex === 0" class="empty-page"></div>
+
+        <!-- نص الصفحة اليسار -->
+        <div *ngIf="leftWords.length > 0" class="text-view">
+          <span *ngFor="let word of leftWords"
+                [class.is-hard]="isHard(word)"
+                (click)="handleWordAction(word, $event)">
+            {{ word }}&nbsp;
+          </span>
+        </div>
+
+      </div>
+
+      <!-- الصفحة اليمين -->
+      <div class="side-page">
+
+        <!-- صورة الغلاف -->
+        <div *ngIf="rightPageIndex === 1" class="img-view">
+          <img [src]="bookData?.image" class="responsive-img">
+        </div>
+
+        <!-- نص الصفحة اليمين -->
+        <div *ngIf="rightWords.length > 0" class="text-view">
+          <span *ngFor="let word of rightWords"
+                [class.is-hard]="isHard(word)"
+                (click)="handleWordAction(word, $event)">
+            {{ word }}&nbsp;
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="nav"
+            (click)="nextPage()"
+            [disabled]="currentPageIndex >= totalPages - 2">
+      ❮
+    </button>
+  </div>
+
+  <!-- Popup -->
+  <div *ngIf="selectedWord && meaningToShow"
+       class="meaning-popup"
+       [ngStyle]="popupStyle">
+
+    <div class="popup-box">
+      <div class="popup-header">
+        <strong>{{ selectedWord }}</strong>
+
+        <button *ngIf="isHard(selectedWord)"
+                class="speaker-btn"
+                (click)="speakSelectedWord()">
+          🔊
+        </button>
+      </div>
+
+      <p>{{ meaningToShow }}</p>
+    </div>
+
+    <button class="close-popup" (click)="clearSelection()">×</button>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+/* Container layout */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5%;
+  background-color: #ffffff;
+  border-bottom: 2px solid #e5e5e5;
+  direction: rtl; /* Sets the flow for Arabic */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navigation Menu */
+.center-nav {
+  display: flex;
+  gap: 15px;
+  align-items: flex-end; /* Aligns icons and text to bottom */
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 15px;
+  color: #77a1b5;
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.nav-item i {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+/* Active Tab Styling - The blue button effect */
+.active-tab {
+  background-color: #58cced;
+  color: white !important;
+  box-shadow: 0 4px 0 #46a3be; /* Bottom "thick" border for 3D effect */
+  transform: translateY(-2px);
+}
+
+/* Stats (Energy & Coins) */
+.stats-side {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #4b4b4b;
+  background: white;
+  /* subtle shadow to match the reference */
+  box-shadow: 0 2px 0 #e5e5e5;
+}
+
+.energy-icon {
+  color: #1cb0f6; /* Bright blue for lightning */
+}
+
+.coin-icon {
+  color: #ffc800; /* Gold for coins */
+}
+
+/* Placeholder to balance the flexbox if needed */
+.right-placeholder {
+  width: 150px;
+}
+.main-header {
+  position: relative; /* أو sticky */
+  z-index: 100; /* قيمة أقل من z-index الخاص بالقارئ */
+  display: flex;
+  /* باقي تنسيقاتك */
+}

@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<header class="main-header" *ngIf="!isHidden">
+  <div class="right-placeholder"></div>
+
+  <nav class="center-nav">
+  <div class="nav-item" routerLink="/trip" routerLinkActive="active-tab">
+    <i class="bi bi-globe"></i>
+    <span>الرحلة</span>
+  </div>
+    <div class="nav-item" routerLink="/lessons" routerLinkActive="active-tab">
+    <i class="bi bi-play-circle"></i>
+      <span>الدروس</span>
+  </div>
+    <div class="nav-item" routerLink="/library" routerLinkActive="active-tab">
+<i class="bi bi-book"></i>
+      <span>المكتبة</span>
+  </div>  
+    <div class="nav-item" routerLink="/missions" routerLinkActive="active-tab">
+    <i class="bi bi-list-task"></i>
+      <span>المهمات</span>
+  </div>
+    <div class="nav-item" routerLink="/exam" routerLinkActive="active-tab">
+    <i class="bi bi-rocket-takeoff"></i>
+      <span>الامتحانات</span>
+  </div>
+    <div class="nav-item" routerLink="/profile" routerLinkActive="active-tab">
+      <i class="bi bi-person-badge"></i>
+      <span>الملف</span>
+  </div>    
+  </nav>
+  <div class="stats-side">
+    <div class="stat-card">
+      <span class="value">412 &nbsp;</span>
+      <i class="bi bi-lightning-charge-fill energy-icon"></i>
+    </div>
+    <div class="stat-card">
+      <span class="value"> 257 &nbsp;</span>
+      <i class="bi bi-coin coin-icon"></i>
+    </div>
+  </div>
+</header>

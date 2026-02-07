@@ -1,0 +1,254 @@
+/* الحاوية الرئيسية */
+.profile-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+  background-color: #ffffff;
+}
+
+/* معلومات الطالب العلوية */
+header {
+  text-align: right;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+header h1 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+/* شبكة البطاقات الإحصائية */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+/* تصميم البطاقة الموحد */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .label {
+  display: block;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: 42px;
+  font-weight: 800;
+  color: #2d3436;
+}
+
+/* ألوان مخصصة للبطاقات بناءً على النوع */
+.rank-section { 
+  border-bottom: 8px solid #4a90e2; 
+  background: linear-gradient(to bottom, #ffffff, #f0f7ff);
+}
+
+.rank-grade { 
+  border-bottom: 8px solid #50c878; 
+  background: linear-gradient(to bottom, #ffffff, #f2faf4);
+}
+
+/* لوحة الصدارة (الجدول) */
+.leaderboard-section {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.leaderboard-section h2 {
+  padding: 20px;
+  margin: 0;
+  background-color: #f8f9fa;
+  font-size: 20px;
+  color: #444;
+  border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table th {
+  background-color: #d1e9f6; /* لون سماوي فاتح كما في الصورة */
+  color: #333;
+  padding: 15px;
+  font-weight: 600;
+}
+
+.leaderboard-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #f1f1f1;
+  color: #555;
+}
+
+/* تمييز صف الطالب الحالي */
+.highlight-me {
+  background-color: #f0f7ff !important;
+  font-weight: bold;
+}
+
+.highlight-me td {
+  color: #4a90e2;
+}
+
+/* أيقونة الترتيب */
+.rank-badge {
+  background: #eee;
+  padding: 5px 12px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* تنسيق الحاوية الدائرية للأيقونة */
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -60px auto 20px auto; /* لرفع الأيقونة نصفها خارج البطاقة */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: 4px solid white;
+  font-size: 24px;
+}
+
+/* ألوان الأيقونات */
+.blue-icon {
+  color: #4a90e2;
+  border-color: #4a90e2;
+}
+
+.green-icon {
+  color: #50c878;
+  border-color: #50c878;
+}
+
+/* تحديث البطاقة لتستوعب الأيقونة العلوية */
+.card {
+  position: relative;
+  margin-top: 30px; /* مساحة إضافية للأيقونة العائمة */
+  background: #fff;
+  border-radius: 20px;
+  padding: 35px 20px 20px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+}
+
+/* إضافة تدرج لوني خفيف للخلفية لجعلها مطابقة للصورة */
+.rank-section { 
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  border-bottom: 6px solid #4a90e2;
+}
+
+.rank-grade { 
+  background: linear-gradient(180deg, #ffffff 0%, #f2faf4 100%);
+  border-bottom: 6px solid #50c878;
+}
+
+/* تحسين شكل الأرقام (#2) */
+.value {
+  font-size: 48px;
+  font-weight: 900;
+  color: #2d3436;
+  display: block;
+  margin-top: 10px;
+}
+
+.icon-color {
+  color:#ffc800;
+}
+/* حاوية الرقم والميدالية */
+.rank-badge-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* مسافة بين الرقم والميدالية */
+}
+
+.rank-number {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #555;
+  min-width: 20px;
+}
+
+/* ألوان الميداليات */
+.fa-medal {
+  font-size: 1.3rem;
+}
+
+.gold-medal {
+  color: #ffca28; /* ذهبي */
+  filter: drop-shadow(0 2px 4px rgba(255, 202, 40, 0.3));
+}
+
+.silver-medal {
+  color: #bdc3c7; /* فضي */
+  filter: drop-shadow(0 2px 4px rgba(189, 195, 199, 0.3));
+}
+
+.bronze-medal {
+  color: #cd7f32; /* برونزي */
+  filter: drop-shadow(0 2px 4px rgba(205, 127, 50, 0.3));
+}
+
+/* تمييز صف الطالب الحالي */
+.highlight-me {
+  background-color: #fff9e6 !important; /* لون خلفية خفيف لتمييزك */
+  font-weight: bold;
+}
+
+.me-label {
+  color: #4a90e2;
+  font-size: 0.8rem;
+  margin-right: 5px;
+}
+
+/* تحسينات عامة للجدول */
+.leaderboard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px; /* مسافة بين الصفوف لجعلها تبدو كبطاقات */
+}
+
+.leaderboard-table tr {
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transition: transform 0.2s;
+}
+
+.leaderboard-table tr:hover {
+  transform: scale(1.01); /* تأثير خفيف عند مرور الماوس */
+}

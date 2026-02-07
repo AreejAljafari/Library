@@ -1,0 +1,70 @@
+<ng-container *ngIf="!isReadingMode">
+  <div class="library-page" dir="rtl">
+    <div class="filters">
+      <button class="filter-item active">الكل</button>
+      <button class="filter-item">مغامرات</button>
+      <button class="filter-item">خيال</button>
+    </div>
+
+    <div class="books-grid">
+      @for (book of books; track book.title) {
+        <div class="book-card-final">
+          <div class="wishlist-tag">
+            <i class="bi bi-heart"></i>
+          </div>
+
+          <div class="book-cover-container" (click)="openBookDetails(book)">
+            <img [src]="book.image" [alt]="book.title" class="book-img" />
+          </div>
+
+          <div class="book-title">{{ book.title }}</div>
+
+          <div class="action-footer">
+            <button class="read-btn" (click)="openBookDetails(book)">
+              <i class="bi bi-book-half"></i>
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="no-books">لا توجد كتب متاحة حالياً.</div>
+      }
+    </div>
+
+  @if (isModalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModal()">×</button>
+      
+      <div class="modal-body">
+        <div class="book-preview-side">
+          <h3>{{ selectedBook?.title }}</h3> /**called interpolation**/
+          <img [src]="selectedBook?.image" class="modal-book-img" />
+        </div>
+
+        <div class="book-details-side">
+          @if (selectedBook) {
+            <div class="pages-count">
+              <span>عدد الصفحات: 12</span>
+            </div>
+          }
+
+          <button
+            class="read-action-btn"
+            (click)="startReading(selectedBook)"
+          >
+            <i class="bi bi-book"></i> قراءة القصة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+  </div>
+</ng-container>
+
+<app-reader
+  *ngIf="isReadingMode"
+  [bookData]="selectedBook"
+  (closeReader)="exitReader()"
+>
+</app-reader>

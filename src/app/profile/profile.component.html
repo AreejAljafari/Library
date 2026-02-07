@@ -1,0 +1,73 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<div class="profile-container">
+  <header class="student-info">
+    <h1>مرحباً، {{ currentStudent().name }} 👋</h1>
+    <p>الصف: {{ currentStudent().grade }} | الشعبة: {{ currentStudent().section }}</p>
+  </header>
+
+  <div class="stats-grid">
+    
+    <div class="card rank-section">
+      <div class="icon-float blue-bg">
+        <i class="fas fa-users icon-color"></i>
+      </div>
+      <span class="label">ترتيبك في الشعبة</span>
+      <span class="value">#{{ rankInSection() }}</span>
+    </div>
+
+    <div class="card rank-grade">
+      <div class="icon-float green-bg">
+        <i class="fas fa-trophy icon-color"></i>
+      </div>
+      <span class="label">على مستوى الصف</span>
+      <span class="value">#{{ rankInGrade() }}</span>
+    </div>
+
+    <div class="card points-section">
+      <div class="icon-float green-bg">
+          <i class="bi bi-coin coin-icon icon-color" ></i>
+      </div>
+      <span class="label">نقاطك الحالية</span>
+      <span class="value">{{ currentStudent().points }}</span>
+    </div>
+  </div>
+
+<section class="leaderboard-section">
+  <h2>🏆 لوحة صدارة الشعبة (أ)</h2>
+  <table class="leaderboard-table">
+    <thead>
+      <tr>
+        <th>الترتيب</th>
+        <th>الطالب</th>
+        <th>النقاط</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of classmates(); track s.id) {
+        <tr [class.highlight-me]="s.id === currentStudent().id">
+          <td>
+            <div class="rank-badge-container">
+              <span class="rank-number">{{ $index + 1 }}</span>
+              
+              @if ($index === 0) {
+                <i class="fas fa-medal gold-medal"></i>
+              } @else if ($index === 1) {
+                <i class="fas fa-medal silver-medal"></i>
+              } @else if ($index === 2) {
+                <i class="fas fa-medal bronze-medal"></i>
+              }
+            </div>
+          </td>
+
+          <td class="student-name-cell">
+             {{ s.name }} 
+             @if(s.id === currentStudent().id){ <span class="me-label">(أنت)</span> }
+          </td>
+
+          <td class="points-cell">{{ s.points }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
+</div>
